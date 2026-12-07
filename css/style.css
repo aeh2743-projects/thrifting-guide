@@ -728,7 +728,7 @@ AI USE: Claude code added decorative svg squiggles in the HTML.
 
 .hours__table th,
 .hours__table td {
-    padding: 0.3rem 0;
+    padding: var(--space-xs) 0;
 }
 
 .hours__table th {
@@ -822,7 +822,7 @@ AI USE: Claude code added decorative svg squiggles in the HTML.
 /* Restore bullets from the global list reset, a ul listing what people should bring thrifting with discs instead of the reset used to make sure the nav had no bullets */
 .packing-note__list {
     list-style: disc;
-    padding-left: 1.5rem;
+    padding-left: var(--space-md);
     line-height: 2;
 }
 
@@ -968,7 +968,7 @@ AI USE: Claude code added decorative svg squiggles in the HTML.
 .contact-form textarea {
     display: block;
     width: 100%;
-    padding: 0.8rem 1rem;
+    padding: var(--space-sm) var(--space-sm);
     font: inherit;
     color: var(--graphite);
     background: var(--silver);
@@ -1311,7 +1311,7 @@ text, background and button changed to match my CSS root */
   letter-spacing:.14em;
   text-transform:uppercase;
   color: var(--color-accent);
-  margin-bottom:14px;
+  margin-bottom:var(--space-sm);
 }
 
 .intro-b-name{
@@ -1319,14 +1319,14 @@ text, background and button changed to match my CSS root */
   font-size:clamp(1.6rem,3vw,2.4rem);
   color: var(--color-text);
   line-height:1.1;
-  margin-bottom:16px;
+  margin-bottom:var(--space-sm);
 }
 
 .intro-b-bio{
   font-size:var(--text-base);
   color: var(--color-text);
   line-height:1.75;
-  margin-bottom:24px;
+  margin-bottom:var(--space-md);
 }
 
 /* Two-column introduction layout with image and text.
@@ -1453,7 +1453,7 @@ What I did: Took the code it gave me: .collage-b img:nth-child {object-position:
 .stat-label{
   font-size:.74rem;
   color:var(--silver-dark);
-  margin-top:10px;
+  margin-top: var(--space-xs);
   text-transform:uppercase;
   letter-spacing:.08em;
   font-weight:600;
@@ -1578,7 +1578,7 @@ What I did: Took the code it gave me: .collage-b img:nth-child {object-position:
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  padding: 0.4rem 0.9rem;
+  padding: var(--space-xs) var(--space-sm);
   font: inherit;
   color: var(--white);
   background: var(--graphite-80);
