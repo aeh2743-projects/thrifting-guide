@@ -1,0 +1,1588 @@
+/* ====================================================
+   FILE:     css/style.css
+   SITE:     Thrifting Guide to Northern Virginia
+   AUTHOR:   Alison Burtt
+   COURSE:   ITD 110, Web Page Design
+   UPDATED:  November 23, 2026
+
+   WHAT THIS FILE DOES
+   The one stylesheet for the whole site. It has five
+   parts. The order matters, because a later rule can
+   override an earlier one (the cascade).
+     1. TOKENS      named design decisions
+     2. BASE        defaults for every element
+     3. LAYOUT      how sections and columns are placed
+     4. COMPONENTS  header, buttons, cards, footer
+     5. MOTION      last, so the page works without it
+
+   HOW IT CONNECTS
+   Loaded by the link element in index.html. It also
+   styles the classes "menu-open", which js/script.js adds.
+   It also styles the class "stat-num", which js/script.js animates.
+
+   SOURCES
+   - Structure: ITD 110 Design System Starter, by Dr. G.
+   - AI help: Claude created the title cutout classes referenced in the hero
+    and the svg dotted line decorative elements throughout the index page.
+      ChatGPT answered questions about how to make card heights match when details are open and closed.
+      ChatGPT answered a question about why a media query was not functioning properly.
+      ChatGPT answered a question about text-decoration. 
+      ChatGPT wrote code for the WIRED-style stripe in the footer and I typed it into the file myself.
+      ChatGPT answered a question about how to align photos with their containers and gave me the code for the first one. I typed the subsequent five child lines myself.
+   - CSS Playground code: portrait and bio grid styles, 
+    statistics panel styles, and collage grid styles
+
+   WHAT IS MINE
+   The WIRED magazine inspired palette, cards structures for about and guide
+   pages and page structures. 
+   ==================================================== */
+
+/* =========================================================
+   1. TOKENS: design decisions
+   Colors use two steps: PALETTE (what the color is)
+   and ROLES (what job it does). Role names used in CSS.
+   ========================================================= */
+:root {
+  /* ---------- COLOR STEP 1: THE PALETTE ----------
+     An Y2K WIRED magazine-inspired palette: bold color contrast,
+     near-black text.
+     These are the ONLY places a color value is typed. */
+  --white:        #e8dfd0;  /* cream */
+  --silver:       #fff9ed;   /* lighter ivory section background */
+  --graphite:     #171717;   /* near-black text */
+  --gray:         #6e6e73;   /* secondary text */
+  --black:        #000000;   /* dark sections */
+  --blue:         #13558b;   /* main accent: links + buttons */
+  --purple:       #653b68;   /* proposal purple not yet used */
+  --orange:       #ff9f0a;   /* footer */
+  --silver-dark:  #d2d2d7;   /* light dividers */
+  --yellow:       #f4d21f;   /* accent on dark backgrounds */
+  --pale-yellow:  #FFEBA1;    /* pale yellow on Guide page */
+  --red:          #b3261e;   /* cut-out letters + dotted lines (matches the S in CREDITS) */
+
+  /* See-through versions (the last number is opacity) */
+  --graphite-80:   rgb(22 22 23 / 0.8);   /* frosted header */
+  --graphite-95:   rgb(22 22 23 / 0.95);  /* mobile menu panel */
+  --white-15:      rgb(255 255 255 / 0.15); /* thin lines on dark */
+  --black-95:      rgb(0 0 0 / 0.95);
+  --black-25:      rgb(0 0 0 / 0.25);
+  --blue-25:      rgb(19 85 139 / 0.20); 
+  --shadow-soft:   rgb(0 0 0 / 0.06);
+  --shadow-strong: rgb(0 0 0 / 0.14);
+
+  /* ---------- COLOR STEP 2: THE ROLES ----------
+     Give each palette color a JOB. The rest of the
+     stylesheet uses ONLY these role names.
+     To restyle the site, point a role at a different color. */
+  --color-bg:             var(--white);       /* page background */
+  --color-surface:        var(--silver);       /* cards */
+  --color-tint:           var(--silver);      /* alternate section background */
+  --color-text:           var(--graphite);    /* main text */
+  --color-muted:          var(--gray);        /* secondary text */
+  --color-accent:         var(--blue);        /* buttons, links, highlights */
+  --color-accent-on-dark: var(--yellow);        /* accent on black sections */
+  --color-inverse:        var(--graphite);       /* dark sections */
+  --color-inverse-text:   var(--silver);      /* text on dark sections */
+  --color-header-bg:      var(--graphite-80); /* frosted sticky header */
+  --color-menu-bg:        var(--graphite-95); /* mobile menu panel */
+  --color-menu-divider:   var(--white-15);    /* lines between menu links */
+  --color-footer-bg:      var(--silver);      /* footer background */
+  --color-footer-line:    var(--silver-dark); /* footer divider */
+
+  /* Code block colors (syntax highlighting) */
+  --color-overlay-light:  var(--black-95);    /* hero tint, center (darker, behind the text) */
+  --color-overlay-dark:   var(--black-25);    /* hero tint, edges (lighter, so the image shows) */
+
+  --color-border:         var(--silver);      /* thin dividers */
+
+  /* Cut-out paper headings (the CREDITS look, used across the page) */
+  --color-cutout-paper:   var(--silver);      /* plain scrap of paper */
+  --color-cutout-pop:     var(--yellow);      /* highlighted scrap of paper */
+  --color-cutout-text:    var(--graphite);    /* letters on both */
+
+  /* AI USE: added a second line above the CTA via Claude code,
+      moved this code from footer to root for repeated use.
+      Orange and yellow WIRED-style stripe, shared by the footer
+     and the call-to-action section */
+  --stripe: repeating-linear-gradient(
+    90deg,
+    var(--orange) 0 18px,
+    var(--yellow) 18px 36px
+  );
+
+  /* AI USE: Claude code added custom polygon shapes defined by 
+    horizontal and vertical point pairs along roughly the borders of a
+    rectangle. I had the code explained to me by ChatGPT so I could edit the
+    percentages if I wanted to, but I think they look good as is.
+    Torn paper edges: two uneven outlines so neighbors don't match.
+     Each pair of numbers is one corner of the shape (across, down). */
+  --torn-a: polygon(0% 7%, 5% 1%, 13% 5%, 24% 0%, 36% 4%, 49% 1%, 62% 5%, 75% 0%, 87% 4%, 96% 0%, 100% 8%,
+                    98% 32%, 100% 56%, 97% 80%, 100% 95%,
+                    91% 100%, 79% 96%, 65% 100%, 51% 95%, 38% 100%, 25% 96%, 12% 100%, 2% 94%,
+                    3% 70%, 0% 46%, 2% 24%);
+  --torn-b: polygon(1% 3%, 9% 6%, 20% 1%, 33% 5%, 45% 0%, 58% 4%, 70% 1%, 83% 6%, 93% 2%, 99% 6%,
+                    100% 28%, 97% 52%, 100% 76%, 98% 97%,
+                    88% 95%, 76% 100%, 63% 96%, 49% 100%, 35% 95%, 22% 100%, 10% 96%, 0% 99%,
+                    2% 74%, 0% 50%, 3% 26%);
+
+ /* Typography: families
+     Fonts linked from Google Fonts in html but includes defaults for specific devices */
+  --font-display: League Gothic, BlinkMacSystemFont, "SF Pro Display",
+                  "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body:    IBM Plex Sans, BlinkMacSystemFont, "SF Pro Text",
+                  "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-cutout:  "IBM Plex Serif", Georgia, "Times New Roman", serif; /* cut-out headings */
+
+  /* Typography: fluid size scale
+     clamp(minimum, preferred, maximum) grows with the screen */
+  --text-sm: clamp(0.875rem, 0.8rem + 0.3vw, 1rem);
+  --text-base: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --text-lg: clamp(1.25rem, 1.1rem + 0.8vw, 1.75rem);
+  --text-xl: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  --text-hero: clamp(3rem, 2rem + 5vw, 6rem);
+
+  /* Spacing scale: only use these values */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 2rem;
+  --space-lg: 4rem;
+  --space-xl: 6rem;
+
+  /* Layout widths */
+  --width-text: 65ch;           /* comfortable reading line */
+  --width-content: 1200px;
+
+  /* Shape + motion */
+  --radius: 18px;                /* soft, rounded corners */
+  --shadow: 0 10px 30px var(--shadow-soft);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+
+/* =========================================================
+   2. BASE: reset + global defaults
+   ========================================================= */
+
+/* Reset: remove browser default spacing; make width include padding */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;      /* nav links glide to sections */
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  /* Faint paper grain over the page background. It is a tiny SVG
+     written right into the CSS, so there is no extra image file.
+     Colors are typed here because an image can't read the tokens. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.1 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: 0.02em;      /* more space */
+}
+
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+ul { list-style: none; padding: 0; }
+
+
+/* =========================================================
+   3. LAYOUT: reusable primitives
+   Every section on the page is built from these few classes.
+   ========================================================= */
+
+/* Section: vertical rhythm between story beats */
+.section {
+  padding-block: var(--space-xl);
+  padding-inline: var(--space-sm);
+}
+
+.section--full {               /* fills the screen */
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+.section--dark {
+  background: var(--color-inverse);
+  color: var(--color-inverse-text);
+}
+
+.section--tinted { background: var(--color-tint); }
+
+.section--accent {
+  background: var(--color-accent);
+  color: var(--color-inverse-text);
+}
+
+/* Container: controls width and centers content */
+.container {
+  width: 100%;
+  max-width: var(--width-content);
+  margin-inline: auto;
+}
+
+.container--narrow {
+  max-width: var(--width-text);
+  margin-inline: auto;          /* centers the narrow block */
+}
+
+/* Stack: consistent vertical space between children */
+.stack > * + * { margin-top: var(--space-sm); }
+.stack-lg > * + * { margin-top: var(--space-xl); }
+.stack > .grid,
+.stack > .cluster { margin-top: var(--space-md); }  /* extra room before groups */
+
+/* Cluster: items in a row that wrap (nav, button groups) */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.cluster--center { justify-content: center; }
+
+/* Split: two columns; stacks on small screens */
+.split {
+  display: grid;
+  gap: var(--space-lg);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .split { grid-template-columns: 1fr 1fr; }
+  .split--reverse > :first-child { order: 2; }
+}
+
+/* Grid: responsive cards with no media query needed */
+.grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+/* ---------- GUIDE PAGE ----------
+  uses specific styling for grid that differs from the index page styling */
+
+/*Grid on Guide page: consistent width cards that stack on small screens */
+.guide__grid {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+}
+
+/* AI USE: ChatGPT
+  PROMPT: How do I make the card heights match when details are closed, but expand one at a time when details are opened?
+  What I did: Changed the grid behavior when hours details are open. I was not yet familiar with the pseudo-class :has or the selector [open], but that's what tells the CSS to align items based on the conditions of open details */
+.guide__grid:has(.card__hours[open]) {
+    align-items: start;
+}
+
+/* AI USE: ChatGPT
+PROMPT: I wrote this media query to stack the cards on mobile devices, but it doesn't work. What did I do wrong?
+What I did: I had an extra space after minmax */
+@media (min-width: 768px) {
+  .guide__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Reduce space below the guide page title */
+#hook {
+    padding-bottom: var(--space-lg);
+    text-align: center;
+}
+
+/* Guide page category spacing */
+.guide__category {
+    padding-block: var(--space-md);
+    scroll-margin-top: clamp(80px, 10vh, 120px);
+}
+
+/* Give the cards a little more room below their headings */
+.guide__category .guide__grid {
+    margin-top: var(--space-md);
+}
+
+/* Utility */
+.center { text-align: center; }
+
+
+/* =========================================================
+   4. COMPONENTS
+   ========================================================= */
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-header-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  color: var(--color-inverse-text);
+  padding: var(--space-sm);
+}
+
+/* Logo on the LEFT, navigation on the RIGHT.
+   justify-content: space-between pushes them to opposite ends. */
+.site-header__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.site-header a { text-decoration: none; font-size: var(--text-sm); }
+.site-header a:not(.btn):not(.logo):hover { color: var(--color-accent-on-dark); }
+
+/* Logo: icon + text side by side */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-shrink: 0;               /* logo never gets squished */
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-lg) !important;
+}
+
+.logo__icon {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.3s var(--ease);
+}
+
+.logo:hover .logo__icon { transform: rotate(-8deg) scale(1.08); }
+
+/* Navigation links line up on the right */
+.site-nav .cluster {
+  justify-content: flex-end;
+  gap: var(--space-xs) var(--space-sm);
+}
+
+/* Current page link gets an accent underline */
+.site-nav a[aria-current="page"] {
+  color: var(--color-accent-on-dark);
+  border-bottom: 2px solid var(--color-accent-on-dark);
+  padding-bottom: 2px;
+}
+
+/* ---------- MOBILE NAVIGATION ----------
+   Desktop: links in a row (styles above).
+   Phones (under 768px): links hide behind a menu button
+   and open as a panel on the right.
+   JavaScript only adds the class "menu-open" to <body>;
+   CSS does everything else. */
+
+/* Menu button: hidden on desktop */
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 44px;                  /* 44px = comfortable touch target */
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* The two bars of the button */
+.menu-toggle__bar {
+  position: absolute;
+  left: 11px;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease);
+}
+.menu-toggle__bar:nth-child(1) { top: 17px; }
+.menu-toggle__bar:nth-child(2) { top: 25px; }
+
+/* Menu open: bars rotate into an X */
+.menu-open .menu-toggle__bar:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+.menu-open .menu-toggle__bar:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+
+@media (max-width: 767px) {
+  .menu-toggle { display: block; }
+
+  /* The nav becomes a panel on the right, under the header */
+  .site-nav {
+    position: absolute;
+    top: 100%;                  /* starts right below the header */
+    left: auto;
+    right: 0;
+    width: min(75%, 300px);   /* a panel on the right; the page stays visible on the left */
+    height: 100svh;
+    padding: var(--space-md) var(--space-md);
+    background: var(--color-menu-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    /* Hidden until opened */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-12px);
+    transition: opacity 0.35s var(--ease), transform 0.35s var(--ease),
+                visibility 0.35s;
+  }
+
+  .menu-open .site-nav {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Links stack in a column, big and easy to tap */
+  .site-nav .cluster {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-nav li {
+    border-bottom: 1px solid var(--color-menu-divider);
+
+    /* each link slides in, one after another */
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .menu-open .site-nav li { opacity: 1; transform: none; }
+  .menu-open .site-nav li:nth-child(2) { transition-delay: 0.05s; }
+  .menu-open .site-nav li:nth-child(3) { transition-delay: 0.1s; }
+  .menu-open .site-nav li:nth-child(4) { transition-delay: 0.15s; }
+
+  .site-nav a:not(.btn) {
+    display: block;
+    padding: var(--space-sm) 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .site-nav a[aria-current="page"] { border-bottom: 0; }
+
+  /* The button becomes full width at the bottom */
+  .site-nav li:last-child { border-bottom: 0; padding-top: var(--space-md); }
+  .site-nav .btn { display: block; text-align: center; font-size: var(--text-base); padding: 0.9em; }
+
+  /* Stop the page behind from scrolling while the menu is open */
+  body.menu-open { overflow: hidden; }
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.85em 1.6em;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--white);
+  font-weight: 500;
+  text-decoration: none;
+  border: 2px solid var(--color-accent);
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+.btn--ghost {
+  background: transparent;
+  border-color: currentColor;
+}
+
+.btn--small { padding: 0.5em 1.1em; }
+.btn--large { padding: 1.2em 2.4em; }
+
+/* ---------- CUT-OUT HEADINGS ---------- 
+  AI USE: Claude code created cut-out headings from the CREDITS example 
+  in the footer. The parent class is cutout and subsequent classes control text,
+  the angle of the "paper", the variation in starting text color, the color on dark
+  and what happens with longer text.
+   The magazine-clipping look from the CREDITS image, built in CSS
+   so any heading can use it. Each word (or group of words) sits in
+   a <span class="cutout__word">, which becomes one scrap of paper.
+   Add --yellow for a highlighted scrap, and --red or --blue to
+   color the first letter. */
+.cutout {
+  font-family: var(--font-cutout);
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-ligatures: none; /* keeps "fi" as two letters so only the f gets colored */
+  line-height: 1.5;             /* room between scraps when a heading wraps */
+  /* drop-shadow follows the torn outline; box-shadow would be clipped away */
+  filter: drop-shadow(1px 3px 3px var(--shadow-strong));
+}
+
+h2.cutout { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); }
+
+.cutout__word {
+  display: inline-block;        /* lets each scrap tilt and keeps it in one piece */
+  padding: 0.08em 0.3em 0.14em;
+  line-height: 1.15;
+  background: var(--color-cutout-paper);
+  color: var(--color-cutout-text);
+  clip-path: var(--torn-a);
+  transform: rotate(-1.5deg);
+}
+
+/* Every other scrap tilts the opposite way with a different tear */
+.cutout__word:nth-child(even) {
+  clip-path: var(--torn-b);
+  transform: rotate(1.5deg);
+}
+
+.cutout__word--yellow { background: var(--color-cutout-pop); }
+.cutout__word--red::first-letter  { color: var(--red); }
+.cutout__word--blue::first-letter { color: var(--blue); }
+
+/* On the ivory tinted sections the plain scrap needs the darker cream to show */
+.section--tinted .cutout__word:not(.cutout__word--yellow) { background: var(--white); }
+
+/* One long strip of paper for a full sentence */
+h2.cutout--strip {
+  font-style: italic;
+  font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.25rem);
+}
+.cutout--strip .cutout__word { padding-inline: 0.6em; transform: rotate(-0.6deg); }
+
+/* ---------- DOTTED LINES ---------- 
+AI USE: Claude code added decorative svg squiggles in the HTML.
+  This CSS controls which sections get them, how they appear on mobile,
+  what they allowed to cover and the squiggle colors.  
+   Decorative wandering lines drawn as inline SVG in the HTML.
+   Round line caps + a nearly zero dash length = a row of dots.
+   They sit behind the content and are hidden on small screens. */
+.has-squiggles {
+  position: relative;           /* lines position against this section */
+  isolation: isolate;           /* keeps z-index: -1 above the section background */
+  overflow: hidden;             /* lines never cause sideways scroll */
+}
+
+.squiggle {
+  display: none;                /* phones: no room, so no lines */
+  position: absolute;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;         /* never blocks a click */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 12;
+}
+
+.squiggle--yellow { color: var(--yellow); }
+.squiggle--blue   { color: var(--blue); }
+.squiggle--red    { color: var(--red); }
+
+@media (min-width: 768px) {
+  .squiggle { display: block; }
+
+  .squiggle--hero-left   { top: 0; left: 0; width: clamp(140px, 18vw, 240px); }
+  .squiggle--hero-right  { bottom: 0; right: 0; width: clamp(160px, 22vw, 280px); }
+  .squiggle--path-left   { top: 0; left: 0; width: clamp(90px, 12vw, 170px); }
+  .squiggle--path-right  { bottom: 0; right: 0; width: clamp(80px, 10vw, 140px); }
+  .squiggle--action-left  { top: 50%; left: 0; width: min(28vw, 400px); transform: translateY(-50%); }
+  .squiggle--action-right { top: 50%; right: 0; width: min(28vw, 400px); transform: translateY(-50%); }
+
+  /* The shop list fills the full width, so its lines only appear
+     once the screen is wide enough to have empty margins. */
+  .squiggle--steps-left,
+  .squiggle--steps-right { display: none; }
+}
+
+@media (min-width: 1440px) {
+  .squiggle--steps-left  { display: block; top: 12%; left: 0; width: 90px; }
+  .squiggle--steps-right { display: block; bottom: 8%; right: 0; width: 90px; }
+}
+
+/* Card: image on top, text below */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;             /* clips the zooming image to the rounded corners */
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease),
+              border-color 0.4s var(--ease);
+}
+
+/* Card image frame */
+.card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;             /* hides the part of the image that grows */
+}
+
+.card__media .card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;           
+  border-radius: 0;            /* card corners do the rounding */
+  transition: transform 0.6s var(--ease), filter 0.6s var(--ease);
+}
+
+/* Accent tint that fades in on hover */
+.card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  opacity: 0;
+  mix-blend-mode: multiply;
+  transition: opacity 0.4s var(--ease);
+}
+
+.card__body { padding: var(--space-md); }
+/* Card titles use the same serif as the cut-out headings */
+.card__body h3 { font-family: var(--font-cutout); font-weight: 700; letter-spacing: 0; }
+.card__body > * + * { margin-top: var(--space-xs); }
+
+/* AI USE: ChatGPT
+  PROMPT: I can't remember how to make a link not have a line under it normally, but only have a line under it when hovered.
+  What I did: Added text-decoration: none to the h3 business name links, then text-decoration: underline when hovered or focused. Then edited it to add color and line thickness. ChatGPT had added text-underline-offset to its example so I took it out, saw that the line looked crowded without it and added it back in */
+.card__body h3 a {
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.card__body h3 a:hover,
+.card__body h3 a:focus-visible {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.card__footer { 
+    padding: var(--space-md);
+}
+.card__footer > * + * { margin-top: var(--space-xs); }
+
+/* HOVER: card lifts, image zooms, tint fades in, accent line appears */
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px var(--shadow-strong);
+}
+
+.card:hover .card__img {
+  transform: scale(1.1);
+  filter: saturate(1.2);
+}
+
+.card:hover .card__media::after { opacity: 0.25; }
+
+/* Outline on hover code from CSS Playground */
+.card__link:hover {
+  outline: 3px solid var(--purple);
+  outline-offset: 0px;
+}
+
+/* ---------- GUIDE PAGE ----------
+ specific card styling that differs from index page styling */
+.card__address {
+    font-style: normal;
+    line-height: 1.5;
+    margin-top: var(--space-xs);
+}
+
+.card__hours {
+    margin-top: var(--space-sm);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-xs);
+}
+
+.card__hours summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding: var(--space-xs) 0;
+}
+
+
+.hours__table {
+    width: 100%;
+    margin-top: var(--space-xs);
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 0.9rem;
+}
+
+.hours__table th,
+.hours__table td {
+    padding: 0.3rem 0;
+}
+
+.hours__table th {
+    width: 45%;
+    text-align: left;
+    font-weight: 600;
+}
+
+.hours__table td {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Split section images */
+.split__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Guide page h1 larger than h2s */
+#hook .cutout {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+}
+
+.guide__title {
+    max-width: 70ch;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-top: var(--space-sm);
+    margin-inline: auto;
+    text-align: center;
+}
+
+/* Guide page section intros */
+.guide__intro {
+    max-width: 70ch;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-top: var(--space-sm);
+}
+
+.guide__jump-links {
+    justify-content: center;
+    margin-top: var(--space-md);
+}
+
+
+/* ---------- GUIDE PAGE: WHAT TO BRING ---------- */
+
+/* AI USE: I want a card made to look like a post-it taped to the background of my guide in the last row where I have the single market, centered in the remaining space (with screenshot) without making an image in Canva. What I did: changed the padding, background, color and adjusted to size to what I was after. */
+
+/* Paper note positioned beside the flea market card, a box centered in the remaining space between the final shop card and the rest of the page, tilted at an angle in my design system's fonts and colors */
+.packing-note {
+    grid-column: 2 / -1;
+    justify-self: center;
+    align-self: center;
+    position: relative;
+    width: min(100%, 440px);
+    padding: var(--space-lg) var(--space-md);
+    background: var(--pale-yellow);
+    color: var(--color-text);
+    box-shadow: 3px 8px 18px var(--shadow-strong);
+    transform: rotate(-2deg);
+}
+
+/* Decorative tape, before the post-it card, tilted slightly, in the same yellow as throughout my site */
+.packing-note::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+    width: 110px;
+    height: 30px;
+    background: var(--yellow);
+    box-shadow: 0 2px 4px var(--shadow-soft);
+}
+
+/* Heading, h2 in the same fonts as other headings and properly spaced for desktop and mobile */
+.packing-note h2 {
+    font-family: var(--font-cutout);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    text-align: center;
+    margin-bottom: var(--space-md);
+}
+
+/* Restore bullets from the global list reset, a ul listing what people should bring thrifting with discs instead of the reset used to make sure the nav had no bullets */
+.packing-note__list {
+    list-style: disc;
+    padding-left: 1.5rem;
+    line-height: 2;
+}
+
+/* Mobile: stack note underneath the flea market card */
+@media (max-width: 767px) {
+    .packing-note {
+        grid-column: 1;
+        justify-self: center;
+        width: min(95%, 440px);
+        margin-top: var(--space-md);
+        transform: rotate(-1deg);
+    }
+}
+
+
+
+
+/* =========================================================
+   CONTACT PAGE
+   Two-column layout: guide information + contact form
+   ========================================================= */
+
+.contact-page {
+    padding: 0 0 var(--space-lg);
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+    align-items: start;
+    width: 94%;
+    max-width: 1500px;
+    margin: var(--space-xl) auto 0;
+}
+
+/* LEFT COLUMN: How to Help accordion */
+
+.contact-help h2 {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    margin-bottom: var(--space-md);
+}
+
+.contact-intro {
+    color: var(--color-muted);
+    margin-bottom: var(--space-md);
+    line-height: 1.6;
+}
+
+/* Accordion panels
+  AI USE: ChatGPT, November 2026
+  Prompt: How do I make my html accordion details look like the example screenshot (of Kai's site) with the plus signs instead of standard details arrows
+  What I did: Took the provided CSS and typed it into my file and replaced spacing and colors with my tokens */
+
+.contact-accordion {
+    display: grid;
+    gap: var(--space-sm);
+}
+
+.contact-accordion details {
+    background: var(--color-surface);
+    border: 1px solid var(--silver-dark);
+    border-radius: 12px;
+    padding: var(--space-md);
+}
+
+.contact-accordion summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    cursor: pointer;
+    font-size: var(--text-lg);
+    font-weight: 700;
+    list-style: none;
+}
+
+.contact-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.contact-accordion summary::after {
+    content: "+";
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--color-accent);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.contact-accordion details[open] summary::after {
+    content: "−";
+}
+
+.contact-accordion details p {
+    margin-top: var(--space-sm);
+    line-height: 1.6;
+    color: var(--color-muted);
+    max-width: 60ch;
+}
+
+/* RIGHT COLUMN: Form panel */
+
+.contact-form-panel {
+    background: var(--color-surface);
+    border: 1px solid var(--silver-dark);
+    border-radius: 16px;
+    padding: var(--space-lg);
+    box-shadow: var(--shadow);
+}
+
+.contact-form-panel h2 {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    margin-bottom: var(--space-sm);
+}
+
+.contact-form-panel .hint {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-md);
+}
+
+/* Form fields */
+
+.contact-form > p {
+    margin-bottom: var(--space-md);
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+}
+
+.contact-form input[type="text"],
+.contact-form input[type="email"],
+.contact-form input[type="tel"],
+.contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font: inherit;
+    color: var(--graphite);
+    background: var(--silver);
+    border: 2px solid var(--silver-dark);
+    border-radius: 10px;
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form input:focus-visible,
+.contact-form textarea:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/* Consent checkbox */
+
+.contact-form input[type="radio"],
+.contact-form input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-accent);
+}
+
+.contact-consent label {
+    align-items: flex-start;
+}
+
+/* Buttons */
+
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+.contact-buttons button {
+    padding: 0.85em 1.6em;
+    border: 2px solid var(--color-accent);
+    border-radius: 999px;
+    background: var(--color-accent);
+    color: var(--white);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.contact-buttons button[type="reset"] {
+    background: transparent;
+    color: var(--color-accent);
+}
+
+/* Hide Formspree spam trap */
+
+.gotcha {
+    position: absolute;
+    left: -9999px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 850px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+    }
+
+    .contact-form-panel {
+        padding: var(--space-md);
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-page {
+        padding-block: var(--space-lg);
+    }
+
+    .contact-form-panel {
+        padding: var(--space-sm);
+    }
+}
+
+/* ---------- FOOTER ---------- */
+.site-footer {
+  position: relative;
+  overflow: hidden;             /* keeps the giant wordmark from causing sideways scroll */
+  background: var(--color-footer-bg);
+  color: var(--color-text);
+  padding-top: var(--space-lg);
+  font-size: var(--text-sm);
+}
+
+/* Alternating orange and yellow WIRED-style stripes
+    AI USE: I had no idea how to accomplish this so I asked ChatGPT 
+    to create the alternating gradient in CSS based on a screenshot
+    of a WIRED magazine spine, then edited the result (height 4px) 
+    for a thicker bar. Code is exactly like the template code--invisible box, 
+    full width, inset auto on bottom makes it scale--except 
+    simpler because the px values on colors don't need a highlight start or end.
+    Now that I've seen it, the solution was obvious but I just didn't know.
+   The gradient now lives in the --stripe token so the call-to-action
+   section (.section--striped) can use the same stripe. */
+.site-footer::before,
+.section--striped::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 12px;
+  background: var(--stripe);
+}
+
+.section--striped { position: relative; }
+
+/* Three columns on desktop, stacked on phones */
+.footer__grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding-inline: var(--space-sm);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .footer__grid {
+    grid-template-columns: 1fr auto 1.4fr;
+    align-items: start;
+  }
+}
+
+.footer__logo { color: var(--color-text); text-decoration: none; }
+.footer__brand p { color: var(--color-muted); font-size: var(--text-base); }
+
+.footer__heading {
+  font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.footer__links li + li { margin-top: var(--space-xs); }
+.footer__links a {
+  color: var(--color-muted);
+  text-decoration: none;
+  transition: color 0.2s var(--ease);
+}
+
+.footer__links a:hover { color: var(--color-accent); }
+
+/* Credits block */
+.footer__code {
+  margin: 0;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transform: rotate(-1.5deg);   /* a playful tilt */
+  transition: transform 0.4s var(--ease);
+  margin-bottom: var(--space-md);
+}
+
+.footer__code .card__media {
+  aspect-ratio: auto;
+}
+
+.footer__code:hover { transform: rotate(0deg) scale(1.02); }
+
+.footer__code .card__media::after {
+    background: var(--orange);
+}
+
+
+/* Bottom bar: sits on top of the copyright */
+.footer__bottom {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-top: 1px solid var(--color-footer-line);
+  background: var(--color-footer-bg);
+  color: var(--color-muted);
+}
+
+/* Round "back to top" button */
+.to-top {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: transform 0.3s var(--ease);
+}
+.to-top:hover { transform: translateY(-4px); }
+
+.guide__links {
+  text-decoration: none;
+}
+
+.guide__links a:hover /* TO DO link hover behavior */
+
+/* =========================================================
+   5. SECTIONS: story-specific styling
+   ========================================================= */
+
+.eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-accent);
+}
+
+/* lead wraps on mobile */
+.lead {
+  font-size: var(--text-lg);
+  max-width: 40ch;
+}
+
+.center .lead { margin-inline: auto; }
+
+/* Gradient text: the colorful word in the hero headline */
+.accent {
+  background: linear-gradient(90deg, var(--color-highlight-start), var(--color-highlight-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* On black sections, use the brighter accent so it stays readable */
+.section--dark .eyebrow { color: var(--color-accent-on-dark); }
+
+/* Hook: three stacked layers
+   1. .hero__media    the image (bottom)
+   2. .hero__overlay  dark tint for readable text (middle)
+   3. .hero__content  the text (top)                        */
+.hero {
+  min-height: 85svh;            /* a little shorter than full screen */
+  padding-block: var(--space-lg);
+  position: relative;           /* layers position against this */
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero__media,
+.hero__overlay {
+  position: absolute;
+  inset: 0;                     /* stretch to all four edges */
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+img.hero__media {
+  object-fit: cover;            /* fill the area without stretching */
+  object-position: top center;   /* keep the top of the image right under the nav */
+}
+
+video.hero__media {
+  object-fit: cover;
+}
+
+/* About page hero image positioning */
+.hero--about .hero__media {
+    object-position: center 90%;
+}
+
+/* Contact page hero image positioning */
+.hero--contact .hero__media {
+  object-position: center 85%;
+}
+
+/* Placeholder look (removed when you swap in a real <img>) */
+.hero__media.img-placeholder {
+  border-radius: 0;
+  aspect-ratio: auto;
+  background: linear-gradient(135deg, var(--color-placeholder-2-start), var(--color-placeholder-2-end) 55%, var(--color-placeholder-1-end));
+  place-items: start end;       /* label in the top-right corner */
+  padding: var(--space-sm);
+  font-size: var(--text-sm);
+}
+
+.hero__media.img-placeholder span {
+  border: 2px dashed currentColor;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius);
+  opacity: 0.8;
+}
+
+.hero__overlay {
+  background:
+    radial-gradient(ellipse 50% 60% at 50% 50%, var(--color-overlay-light), var(--color-overlay-dark));
+}
+
+/* hero-title on on line, phone width title gets smaller */
+.hero-title {
+  color: var(--yellow);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  max-width: none;
+  margin-inline: auto;          /* centers the title block */
+}
+
+/* About page hero text positioning */
+.hero--about .hero__content {
+    transform: translateY(8rem);
+}
+
+/* Move the About dark overlay center down to follow the text, same rem as text above */
+.hero--about .hero__overlay {
+    background: radial-gradient(
+        ellipse 50% 60% at 50% calc(50% + 8rem),
+        var(--color-overlay-light),
+        var(--color-overlay-dark)
+    );
+}
+
+/* ABOUT PAGE introduction code adapted from CSS Playground site 
+Flexbox to set the image and text side by side, eyebrow styling edited ot match my site CSS,
+text, background and button changed to match my CSS root */
+.intro-b-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.intro-b-text{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:var(--space-md);
+}
+
+.intro-b-eyebrow{
+  font-size: var(--text-sm);
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color: var(--color-accent);
+  margin-bottom:14px;
+}
+
+.intro-b-name{
+  font-family:var(--font-display);
+  font-size:clamp(1.6rem,3vw,2.4rem);
+  color: var(--color-text);
+  line-height:1.1;
+  margin-bottom:16px;
+}
+
+.intro-b-bio{
+  font-size:var(--text-base);
+  color: var(--color-text);
+  line-height:1.75;
+  margin-bottom:24px;
+}
+
+/* Two-column introduction layout with image and text.
+   Grid proportions give the text column more room than the image. */
+
+.intro-b{
+  display:grid;
+  grid-template-columns:1fr 1.4fr;
+  min-height:420px;
+  border-radius:16px;
+  overflow:hidden;
+  background: var(--color-bg);
+}
+
+.intro-b-text .btn {
+    align-self: flex-start;
+}
+
+
+/* CSS for collage from CCS Playground site and edited to match my root CSS. Grid for collage images with span-2 filling both rows, four columns */
+.span-2{
+  grid-row:span 2;
+}
+
+.collage-b{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:160px;
+  gap:8px;
+  border-radius:16px;
+  overflow:hidden;
+}
+
+.collage-b img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:4px;
+}
+
+/* AI USE: ChatGPT, November 2026
+Prompt: How do I align these photos within their containers so the appropriate section of the photo is showing?
+What I did: Took the code it gave me: .collage-b img:nth-child {object-position: center 50%;} and applied child numbers and changed the percent higher or lower to align the photos correctly */
+
+.collage-b img:nth-child(1)       /* fancy glassware */
+  {object-position: center 70%;
+}
+
+.collage-b img:nth-child(2)       /* rattan bookcase */
+  {object-position: center 25%;
+}
+
+.collage-b img:nth-child(3)       /* pottery */
+  {object-position: center 50%;
+}
+
+.collage-b img:nth-child(4)       /* Heath ceramics */
+  {object-position: center 85%;
+}
+
+.collage-b img:nth-child(5)       /* Glass candlesticks */
+  {object-position: center 45%;
+}
+
+.collage-b img:nth-child(6)       /* Kawaii housewares */
+  {object-position: center 30%;
+}
+
+.collage-b .span-2{
+  grid-row:span 2;
+}
+
+/* =========================================================
+   6. MOTION: the "dynamic" layer
+   Added LAST, so the layout works without it.
+   ========================================================= */
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll-driven reveal: content fades up as it enters the screen.
+   @supports = only run in browsers that understand it;
+   other browsers simply show the content normally. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+
+/* Stat counter code from CSS Playground site. 
+  The stats-band contains the four statistics in a responsive grid. 
+  JavaScript animates the numbers; these rules control their appearance and layout. */
+
+.stats-band{
+  
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:var(--space-md);
+  background: var(--black);
+  border:1px solid var(--white-15);
+  border-radius:16px;
+  padding: var(--space-md) var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.stat{
+  text-align:center;
+}
+
+.stat-num{
+  font-family: var(--font-display);
+  font-size:clamp(2rem,5vw,3rem);
+  line-height:1;
+  background:var(--color-accent-on-dark);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.stat-label{
+  font-size:.74rem;
+  color:var(--silver-dark);
+  margin-top:10px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  font-weight:600;
+}
+
+/* Respect users who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* Media page hero video */
+.media-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  min-height: 50svh;
+  padding: var(--space-lg) var(--space-sm);
+  text-align: center;
+}
+
+.media-hero__video,
+.media-hero__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.media-hero__video {
+  z-index: 0;
+  object-fit: cover;
+}
+
+.media-hero__overlay {
+  z-index: 1;
+  background: rgb(0 0 0 / 0.55);
+}
+
+.media-hero__content {
+  position: relative;
+  z-index: 2;
+  color: var(--color-inverse-text);
+}
+
+.media-hero__content .lead {
+  margin-inline: auto;
+}
+
+/* Media video CSS from Dr. G's examples */
+.media-hero {
+  padding-block: var(--space-xl);
+  padding-inline: var(--space-sm);
+}
+
+.video-page {
+  padding: var(--space-xl) var(--space-sm);
+}
+
+.media-video-section .video-page {
+  padding-top: var(--space-lg);
+}
+
+.video-pop-open {
+  position: relative;
+  display: block;
+  width: min(100%, 560px);
+  margin-inline: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.video-pop-open img {
+  display: block;
+  width: 100%;
+}
+
+.video-pop-play {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: clamp(0.4rem, 2vw, 0.8rem) clamp(0.7rem, 3vw, 1.6rem);
+  font-size: clamp(0.85rem, 2vw, 1.2rem);
+  font-weight: bold;
+  color: var(--color-accent);
+  background: var(--yellow);
+  border-radius: 999px;
+}
+
+.video-pop {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: min(92vw, 960px);
+  max-height: 90vh;
+  padding: 0;
+  border: 0;
+  background: var(--black);
+}
+
+.video-pop::backdrop {
+  background: var(--graphite-95);
+}
+
+.video-pop video {
+  display: block;
+  width: 100%;
+  max-height: 85vh;
+  object-fit: contain;
+}
+
+.video-pop-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: var(--white);
+  background: var(--graphite-80);
+  border: 2px solid var(--white);
+  border-radius: 999px;
+  cursor: pointer;
+}

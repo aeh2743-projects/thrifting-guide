@@ -1,0 +1,127 @@
+CHANGE LOG FOR INSTRUCTOR
+Thrifting Guide to Fairfax Virginia · ITD 110
+Date of changes: November 16, 2026
+
+AI USE: Every change in this log was made by Claude (Claude Code) at my
+request. I supplied the design direction: first my own CREDITS footer
+design, then a mockup image showing that look carried across the whole
+home page. Claude wrote the HTML and CSS. All page text and photos are
+still my own and were not changed.
+
+Files changed: index.html, css/style.css
+Files added:   instructor.txt (this file)
+Not changed:   about.html, guide.html, media.html, contact.html,
+               js/script.js, feedback-log.txt, all images
+
+
+------------------------------------------------------------
+1. BROKEN HOME LINKS FIXED
+------------------------------------------------------------
+Problem: The Home links in the header nav and the footer nav pointed to
+home.html, which does not exist. The home page file is index.html.
+What changed: href="home.html" became href="index.html" in both places.
+File: index.html
+
+
+------------------------------------------------------------
+2. CUT-OUT PAPER HEADINGS (new component)
+------------------------------------------------------------
+Goal: Carry the magazine-clipping look of the CREDITS image through the
+page, so the design is bolder and closer to my Y2K WIRED inspiration.
+What changed:
+- New .cutout component. Each word sits in a <span class="cutout__word">
+  that becomes one scrap of paper: slightly tilted, with a torn edge
+  (clip-path) and a soft shadow (filter: drop-shadow).
+- Modifiers: cutout__word--yellow makes a highlighted scrap;
+  cutout__word--red and cutout__word--blue color the first letter.
+- cutout--strip makes one long italic strip for a full sentence.
+- Applied to: the hero h1 ("Reject the ordinary."), "What you'll find",
+  "What you need determines where you'll go.", and the three shop
+  headings (Curated resale shops, Charity thrift stores, Flea markets).
+- The three card titles (Home Decor, Records and Collectibles,
+  Clothing) now use the same serif so they match.
+Accessibility: The headings are still real text in real h1/h2 tags, so
+screen readers read them as normal sentences. Letters are near-black on
+yellow or ivory. The red and blue first letters are large display text
+and pass the 3:1 large-text contrast minimum on both paper colors.
+Files: index.html, css/style.css (section 4, "CUT-OUT HEADINGS")
+
+
+------------------------------------------------------------
+3. NEW FONT: IBM PLEX SERIF
+------------------------------------------------------------
+What changed: Added IBM Plex Serif (bold and bold italic) to the Google
+Fonts link for the cut-out headings and card titles. It is the serif
+partner of IBM Plex Sans, which the site already uses. Also removed the
+request for League Gothic weight 700, because League Gothic only ships
+in 400 (this follows the Stage One proposal feedback).
+New token: --font-cutout
+Files: index.html (font link), css/style.css (tokens)
+Note: only index.html loads the new font so far. The other pages do not
+use cut-out headings yet; they will need the same font link when they do.
+
+
+------------------------------------------------------------
+4. DOTTED WANDERING LINES (new decoration)
+------------------------------------------------------------
+What changed: Added small inline SVG lines in yellow, blue and red to
+the hero, the Categories section, the shop list and the call-to-action
+section. Round line caps plus a nearly zero dash length draw them as
+rows of dots.
+- New classes: .has-squiggles (on the section) and .squiggle (on each
+  SVG), plus color and position modifiers.
+- Hidden on phones. The two lines beside the shop list only appear on
+  screens 1440px and wider, where there are empty margins for them.
+Accessibility: Every SVG has aria-hidden="true", sits behind the
+content, and cannot block clicks. They do not move, so there is nothing
+to turn off for reduced motion.
+Files: index.html, css/style.css (section 4, "DOTTED LINES")
+
+
+------------------------------------------------------------
+5. STRIPE REUSED ON THE CALL-TO-ACTION SECTION
+------------------------------------------------------------
+What changed: The orange and yellow stripe gradient moved out of the
+footer rule into a new --stripe token. The footer still uses it, and a
+new class, .section--striped, puts the same stripe on top of the black
+"Ready to plan an excursion?" section, so that section is now framed by
+a stripe above and the footer stripe below.
+Files: index.html, css/style.css (tokens and footer rules)
+
+
+------------------------------------------------------------
+6. PAPER GRAIN ON THE PAGE BACKGROUND
+------------------------------------------------------------
+What changed: Added a very faint speckle texture to the body background
+so the cream sections look like paper. It is a tiny SVG written inside
+the CSS, so no image file was added.
+File: css/style.css (section 2, body)
+
+
+------------------------------------------------------------
+7. NEW DESIGN TOKENS
+------------------------------------------------------------
+Palette:  --red (#b3261e, matches the S in the CREDITS image)
+Roles:    --color-cutout-paper, --color-cutout-pop, --color-cutout-text
+Other:    --font-cutout, --stripe, --torn-a, --torn-b (torn edge shapes)
+File: css/style.css (section 1, tokens)
+
+
+------------------------------------------------------------
+HOW IT WAS CHECKED
+------------------------------------------------------------
+The home page was rendered in Chrome at desktop width (1440px) and
+phone width (390px) and looked at section by section. Headings wrap
+without clipping at phone width and nothing scrolls sideways. It was
+not tested in Safari or Firefox, or with a screen reader.
+
+
+------------------------------------------------------------
+KNOWN DIFFERENCES FROM THE MOCKUP / STILL TO DO
+------------------------------------------------------------
+- The mockup colored several letters in each word. Only the first
+  letter is colored here, so the HTML stays simple and readable.
+- The header logo is unchanged (still the placeholder noted in my
+  TO DO comment).
+- about.html, guide.html, media.html and contact.html do not have the
+  new look yet.

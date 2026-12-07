@@ -1,0 +1,71 @@
+STAGE ONE: PROPOSAL FEEDBACK
+
+Feedback: Double-check League Gothic's available weights. It ships in very few, so your 700 may be synthesized by the browser. Test it, and if the bold looks artificial, lean on size and its condensed style for hierarchy instead.
+What I changed: Set font weight to 400. Will establish hierarchy through letter spacing and size rather than weight.
+File: style.css
+
+Feedback: The card flip on selection is fun, but plan how that flipped content reads for keyboard and screen reader users, and make sure shop details are also reachable without the flip.
+What I changed: Had already determined my initial plan wouldn't work because of text size and spacing. Will choose another card layout.
+File: style.css
+
+Feedback: On your Contact page, remember the privacy rule: school email only, no personal details.
+What I changed: Will ensure no personal specifics appear on the page regarding business names, personal email or other personal data.
+File: contact.html
+
+STAGE TWO: HOME PAGE FEEDBACK
+
+Feedback: home.html is broken because the page does not exist and should be index.html
+What I changed: I actually caught this myself after I submitted it so it's already changed.
+File: index.html, about.html, guide.html, media.html, contact.html
+
+Feedback: League Gothic font weight was still 700 in two places in the CSS. 
+What I changed: Changed the font weight to 400 everywhere it was still 700.
+File: style.css
+
+Feedback: Claude code used to add more personality to the website including background treatment, squiggles, new font and paper cutouts.
+What I changed: I reviewed the HTML and CSS for changes and added comments explaining what the code does and citing the AI use.
+File: index.html and style.css
+
+Feedback: typography, photography, color palette, layout, appropriate professional details all great and overall site was deemed creative and personal. Suggestion to fill out collage with a more balanced visual presentation.
+What I changed: I opted not to change the collage because I like the "in progress" nature of the way it looks now, as if I could keep adding to it over time.
+File: about.html
+
+Feedback: 1. A few more photos (a great find from each shop, a price tag, a rack of clothes) would make the guide even richer.
+2. Wrap each photo and shop name in a ‹figure› and ‹figcaption›.
+3. A CSS :target lightbox would let visitors see your photos up close.
+4. A ‹ul› of "What to bring" and an ‹ol› of "My thrifting route" would fit the guide perfectly.
+5. Add desktop and mobile screenshots.
+
+A spacing idea
+Flea Markets has one card sitting alone on the left. One or two more markets, or centering that card, will make the section feel finished.
+
+Making all your pages feel like one site
+index.html and about.html order the nav as Home, About, Media, Contact, Guide, while the other pages use Home, About, Guide, Media, Contact. Pick one order for every page.
+What I changed 12/6/26: changed the nav order so they all match. Will not be changing <figure> or <figcaption> because some of the shop titles are links out to the shops' websites. Not sure how to incorporate more photos in the current form. If this were a real guide rather than a school project, each shop would also have its own page with more photos, perhaps reviews or more details about the items they specialize in, but that is beyond the scope of this project. Added an extra section at the bottom of the guide of "what to bring" to visually balance the single market that happens in Fairfax.
+File: guide.html
+
+Feedback on Media Page: Your header nav (Home, About, Media, Contact, Guide) and footer nav (Home, About, Guide, Media, Contact) are still in different orders. Pick one and use it on every page.
+What I changed 12/7/26: I thought I had fixed the nav order but no! Now it really is fixed: index, about, media, contact, guide on every page.
+File: about.html
+
+Feedback: Update the ‹title› to "Media | Thrifting Guide to Fairfax Virginia."
+what I changed: Changed the title on the media page and checked the other pages too to make them consistent.
+File: about.html, media.html, guide.html, contact.html
+
+Feedback: Your header comment's "What is mine" still mentions the three professional experience cards from About. Update it for this page.
+What I changed: Updated the header comment to reflect the media page. Also changed errors on the about and contact pages.
+File: media.html, contact.html
+
+Feedback: Pause the video when the dialog closes, and consider a pause button for the hero video.
+What I changed: The video pauses when the dialog closes in Chrome and Firefox, but I'm not sure how to test in other browsers or when it might not not working because I can't replicate that behavior. The JavaScript says this but I don't know if that's wrong because I don't know enough JavaScript: 
+
+pop.addEventListener("close", function () {
+  popClip.pause();
+});
+
+I don't know how to do a pause button for the hero video. I assume more JavaScript? I will ask ChatGPT before finalizing the project because I have to study for my last final today.
+File: media.html
+
+Feedback: Spacing idea: add a little space between "Ready to come along?" and the poster so the play button has room.
+What I changed: Added padding-top above the video player to give more space.
+File: media.html

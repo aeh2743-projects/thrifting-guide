@@ -1,0 +1,71 @@
+AI use 1
+Tool: Claude
+What for: the cutout shapes behind the text on about.html and CSS
+Prompt: from instructor.txt
+What I changed: applied classes from index.html to about.html
+What I learned: span to style individual words with shapes draw in CSS
+
+AI use 2
+Tool: Claude
+What for: the svg dotted lines decorating index.html and guide.html
+Prompt: from instructor.txt
+What I changed: applied classes from index.html to guide.html
+What I learned: svg path and styles can be created in CSS without an image file
+
+AI use 3
+Tool: Claude and ChatGPT
+What for: ChatGPT used to create border under footer. Clause applied the same style above footer, below main
+Prompt: from instructor.txt
+What I changed: added colors from tokens to align the border with my palette
+What I learned: instead of start and end like in gradient used in the example file, 
+    two colors will simply repeat in blocks
+
+AI use 4
+Tool: ChatGPT
+What for: making card heights match when details are closed and 
+    expand one at a time when they opened, not all be open together
+Prompt: How do I make the card heights match when details are closed, 
+    but expand one at a time when details are opened?
+What I changed: Changed the grid behavior when hours details are open. 
+What I learned: I was not yet familiar with the pseudo-class :has or the selector [open], but that's what tells the CSS to align items based on the conditions of open <details>
+
+AI use 5
+Tool: ChatGPT
+What for: fixing a broken media query
+PROMPT: I wrote this media query to stack the cards on mobile devices, but it doesn't work. What did I do wrong?
+What I changed: I had an extra space after minmax
+What I learned: sometimes you just can't see a typo when you've been looking at code for hours
+
+AI use 6
+Tool: ChatGPT
+What for: a reminder of how to make a link not have a line under it until hover
+PROMPT: I can't remember how to make a link not have a line under it normally, but only have a line under it when hovered.
+What I changed: Added text-decoration: none to the h3 business name links, then text-decoration: underline when hovered or focused. Then edited it to add color and line thickness. 
+What I learned: ChatGPT had added text-underline-offset to its example so I took it out, saw that the line looked crowded without it and added it back in. Also text-decoration: none and text-decoration: underline
+
+AI use 7
+Tool: Claude
+What for: the collage photos weren't cropped properly for the decorative grid layout comprising the collage
+Prompt: How do I align these photos within their containers so the appropriate section of the photo is showing?
+What I did: Took the code it gave me: .collage-b img:nth-child {object-position: center 50%;} and applied child numbers and changed the percent higher or lower to align the photos correctly */
+What I learned: object-position: center and then adjusting percentages to move the photo up or down
+
+AI USE 8
+Tool: ChatGPT
+What for: The shop hours on the Guide page all opened together looked messy and confusing, but I didn't know how to close one when another one opened.
+Prompt: How do I ensure that when one card's details expand, the others' close? Given with example of html and css for one of my cards.
+What I did: Added name="shop-hours" after my div class, which is apparently native HTML behavior that creates a group based on the shared name so only one can be open at a time. Appears on every details tag after the class
+What I learned: html <details> elements can be grouped using a shared name attribute, which allows only one item in that group to remain open at a time without needing JavaScript
+
+AI USE 9
+Tool: ChatGPT, November 2026
+What for: Making the hero video on the media page behave like the hero image on the index page and also doesn't play sound
+Prompt: How do I ensure that the hero video is muted, full width, plays automatically and loops when finished?
+What I did: added video class to match img class for hero. Added autoplay muted loop playsinline to get the behavior I wanted for the background hero video
+What I learned: there is html code to do all of the things I wanted from the hero video 
+
+AI USE 10
+Tool: ChatGPT, November 2026
+What for: I want a card made to look like a post-it taped to the background of my guide in the last row where I have the single market, centered in the remaining space (with screenshot) without making an image in Canva.
+What I did: Took the CSS code and changed the padding, background, color and adjusted the size to what I was after. Added a --pale-yellow to my tokens to give the card a post-it color
+What I learned: Making a box in CSS and adding "tape" instead of creating an image in Canva actually looks really good and keeps the list accessible without alt text.

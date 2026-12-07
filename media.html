@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media | Thrifting Guide to Fairfax Virginia</title>
+
+  <!-- running the WC3 validator told me this comment moved 
+   the charset too far down the page so I put it here under the title.
+
+  FILE:     media.html
+  SITE:     Thrifting Guide to Fairfax Virginia
+  AUTHOR:   Alison Burtt
+  COURSE:   ITD 110, Web Page Design
+  UPDATED:  December 4, 2026
+
+  WHAT THIS FILE DOES
+  This is the content and structure of the media page: the
+  header, the navigation, an embedded video about the topic and the footer.
+  It holds no colors and no layout. Those are in css/style.css.
+
+  HOW IT CONNECTS
+  - The link element in the head loads css/style.css (the design).
+  - The script element before the closing body tag loads
+    js/script.js (the phone menu and statistics animation).
+
+  SOURCES
+  - Starter structure: ITD 110 Design System Starter, by Dr. G.
+  - Photos: taken by me over years thrifting around Northern Virginia.
+  - AI help: Claude created the title cutout classes referenced in the hero.
+    ChatGPT provided html for formatting the hero video to be muted and auto-playing.
+  - CSS Playground/Dr. G code examples: click to expand and close the main video player.
+
+  WHAT IS MINE
+  All of the text, the video script, clips and photos used to make the video and the alt text.
+-->
+
+  <!-- Fonts: League Gothic, IBM Plex Sans and IBM Plex Serif
+     (Plex Serif is only for the cut-out paper headings).
+     See custom CSS in the tokens section of css/style.css. -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=League+Gothic&family=IBM+Plex+Sans:wght@400;700&family=IBM+Plex+Serif:ital,wght@0,700;1,700&display=swap">
+
+  <!-- ONE external stylesheet (css/style.css), organized like a design system -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===== SITE HEADER ===== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <!-- LOGO (left): image icon + site name. 
+       TO DO this is a placeholder logo because I ran out of time.
+       I want to make a version that uses a shadowed box like the 
+       CREDITS image in the footer -->
+      <a href="#hook" class="logo">
+        <img class="logo__icon" src="images/ft-new-logo.png" alt="Outline of a shopping bag with the letters FT" width="40"
+          height="40">
+        <span class="logo__text">Thrifting Guide to Fairfax Virginia</span>
+      </a>
+
+      <!-- MENU BUTTON (only shows on phones)
+           The two bars turn into an X when the menu is open.
+           aria-expanded tells screen readers if the menu is open for accessibility. -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+
+      <!-- NAVIGATION (right on desktop, a panel on the right in phone width) -->
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul class="cluster">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="media.html" aria-current="page">Media</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="guide.html" class="btn btn--small">Guide</a></li>
+          <!-- formerly Gallery, serves same function in project requirements -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- PAGE INTRO -->
+    <section class="section section--full section--dark hero" id="hook">
+
+      <!-- AI USE: ChatGPT, November 2026
+        Prompt: How do I ensure that the hero video is muted, full width, plays automatically and loops when finished?
+        What I did: added video class to match img class for hero. Added autoplay muted loop playsinline to get the behavior I wanted for the background hero video -->
+      <video class="hero__media" autoplay muted loop playsinline aria-hidden="true">
+        <source src="videos/media-hero-video.mp4" type="video/mp4">
+      </video>
+
+      <div class="hero__overlay"></div>
+
+      <div class="container stack center hero__content">
+
+        <h1 class="hero-title cutout">
+          <span class="cutout__word cutout__word--blue">Come</span>
+          <span class="cutout__word cutout__word--yellow">Thrifting in</span>
+          <span class="cutout__word cutout__word--red">Fairfax</span>
+        </h1>
+
+        <p> A visual introduction to second-hand shopping in Fairfax</p>
+
+      </div>
+    </section>
+
+    <!-- VIDEO SECTION adapted from Dr. G's video page examples -->
+    <section class="section section--dark has-squiggles center media-video-section">
+      <svg class="squiggle squiggle--yellow squiggle--action-left" viewBox="0 0 400 100" aria-hidden="true" focusable="false">
+        <path d="M0 60 C60 20 110 30 160 60 C200 85 230 40 280 50 C330 60 360 95 400 80"/>
+      </svg>
+      <svg class="squiggle squiggle--yellow squiggle--action-right" viewBox="0 0 400 100" aria-hidden="true" focusable="false">
+        <path d="M0 70 C50 40 110 80 170 60 C230 40 240 0 200 5 C165 10 175 60 230 65 C290 70 340 30 400 20"/>
+      </svg>
+      <div class="container stack center">
+
+        <h2>
+          <span class="cutout__word cutout__word--red">Take a</span>
+          <span class="cutout__word cutout__word--yellow">Look</span>
+          <span class="cutout__word cutout__word--blue">Around</span>
+        </h2>
+
+        <p>Ready to come along? Watch the video.</p>
+
+        <div class="video-page">
+          <button class="video-pop-open" type="button">
+            <img src="images/come-thrifting-image.jpg" alt="Come thrifting in Fairfax on speckled paper background">
+            <span class="video-pop-play">Play video</span>
+          </button>
+
+          <dialog class="video-pop">
+            <video src="videos/come-thrifting-captioned.mp4" controls playsinline></video>
+            <button class="video-pop-close" type="button">Close</button>
+          </dialog>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+
+  <!-- ===== FOOTER =====
+       Logo and nav repeat, to top for easy navigation. -->
+
+  <footer class="site-footer">
+
+    <div class="container footer__grid">
+
+      <!-- Column 1: brand -->
+      <div class="footer__brand stack">
+        <a href="#hook" class="logo footer__logo">
+          <img class="logo__icon" src="images/ft-new-logo.png" alt="Outline of a shopping bag with the letters FT" width="40"
+            height="40">
+          <span>Thrifting Guide to Fairfax Virginia</span>
+        </a>
+        <p>Every second-hand shop in Fairfax.<br>All in one handy place.</p>
+      </div>
+
+      <!-- Column 2: links -->
+      <nav class="footer__links" aria-label="Footer navigation">
+        <p class="footer__heading">Explore</p>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="media.html" aria-current="page">Media</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="guide.html">Guide</a></li>
+        </ul>
+      </nav>
+
+      <!-- Credits gives visual interest and a nod to the visual inspiration.
+          Also serves as a thank you to the businesses that allowed me to take photos. -->
+      <div class="footer__code">
+        <div class="card">
+          <div class="card__media">
+            <img class="card__footer-img" src="images/credits.png" alt="The word credits">
+          </div>
+          <div class="card__footer">
+            <p><b>Graphic design</b> Alison Burtt</p>
+            <p><b>Photographer</b> Alison Burtt</p>
+            <p><b>Thank you</b> Mode on Main · Mobius Records · Lucy Loves</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar with copyright and to top for easy navigation-->
+    <div class="container footer__bottom">
+      <p>&copy; Designed by Alison Burtt · ITD 110</p>
+      <a href="#hook" class="to-top" aria-label="Back to top">
+        <span aria-hidden="true">&uarr;</span>
+      </a>
+    </div>
+
+  </footer>
+
+  <!-- JavaScript: opens and closes the mobile menu -->
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>
