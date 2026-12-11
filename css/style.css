@@ -3,7 +3,7 @@
    SITE:     Thrifting Guide to Northern Virginia
    AUTHOR:   Alison Burtt
    COURSE:   ITD 110, Web Page Design
-   UPDATED:  November 23, 2026
+   UPDATED:  December 11, 2026
 
    WHAT THIS FILE DOES
    The one stylesheet for the whole site. It has five
@@ -16,7 +16,7 @@
      5. MOTION      last, so the page works without it
 
    HOW IT CONNECTS
-   Loaded by the link element in index.html. It also
+   Loaded by the link element in all html pages. It also
    styles the classes "menu-open", which js/script.js adds.
    It also styles the class "stat-num", which js/script.js animates.
 
@@ -1172,7 +1172,6 @@ AI USE: Claude code added decorative svg squiggles in the HTML.
   text-decoration: none;
 }
 
-.guide__links a:hover /* TO DO link hover behavior */
 
 /* =========================================================
    5. SECTIONS: story-specific styling
@@ -1234,6 +1233,25 @@ video.hero__media {
   object-fit: cover;
 }
 
+/* AI USE: Asked ChatGPT how to add a pause button to the hero video. Changed spacing and colors. */
+.hero-video-toggle {
+  position: absolute;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 2;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-inverse-text);
+  border-radius: 999px;
+  background: var(--color-inverse);
+  color: var(--color-inverse-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.hero-video-toggle:hover {
+  background: var(--color-accent);
+}
+
 /* About page hero image positioning */
 .hero--about .hero__media {
     object-position: center 90%;
@@ -1270,7 +1288,7 @@ video.hero__media {
 .hero-title {
   color: var(--yellow);
   font-size: var(--text-hero);
-  font-weight: 700;
+  font-weight: 400;
   max-width: none;
   margin-inline: auto;          /* centers the title block */
 }

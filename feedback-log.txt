@@ -69,3 +69,7 @@ File: media.html
 Feedback: Spacing idea: add a little space between "Ready to come along?" and the poster so the play button has room.
 What I changed: Added padding-top above the video player to give more space.
 File: media.html
+
+Feedback on Contact page: Your contact page makes visitors part of the guide. Suggest a shop, correct a listing, share a recommendation and the Letter to the Editor each give people a clear reason to write, and the accordions keep it all tidy. It feels just like a local magazine inviting its readers in. Beautiful work!
+What I changed: nothing though I did add the pause button to the background video from the previous feedback.
+media.html

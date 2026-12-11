@@ -69,3 +69,15 @@ Tool: ChatGPT, November 2026
 What for: I want a card made to look like a post-it taped to the background of my guide in the last row where I have the single market, centered in the remaining space (with screenshot) without making an image in Canva.
 What I did: Took the CSS code and changed the padding, background, color and adjusted the size to what I was after. Added a --pale-yellow to my tokens to give the card a post-it color
 What I learned: Making a box in CSS and adding "tape" instead of creating an image in Canva actually looks really good and keeps the list accessible without alt text.
+
+AI USE 11
+Tool: ChatGPT, December 2026
+What for: added a pause button to the background video on the media page.
+What I did: added html, css and javascript for the pause button
+What I learned: The button could be identical to other buttons and sit on top of the video, but need to be made to actually work using javascript. There's no other way to do it. 
+
+AI USE 12
+Tool: ChatGPT, December 2026
+What for: get my site uploaded to Github Pages via the desktop app, then used it again to update the files after finalizing changes.
+What I did: Followed the instructions given by the tool to enter git code and upload the site myself. 
+What I learned: git status, git commit, etc. 

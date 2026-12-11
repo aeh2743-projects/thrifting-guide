@@ -103,10 +103,31 @@ document.querySelectorAll('.stat-num[data-target]').forEach(function (el) { // F
   io.observe(el);
 });  // Begin observing the current statistic element.
 
+// Pause button for hero video
+// AI USE: Don't know enough JS to write code for a pause button so asked ChatGPT.
+const heroVideo = document.querySelector(".hero__media");
+const heroToggle = document.querySelector(".hero-video-toggle");
+
+if (heroVideo && heroToggle) {
+  heroToggle.addEventListener("click", function () {
+    if (heroVideo.paused) {
+      heroVideo.play();
+      heroToggle.textContent = "Pause background video";
+    } else {
+      heroVideo.pause();
+      heroToggle.textContent = "Play background video";
+    }
+  });
+}
+
 // Video expand JS from Dr. G's example code
 // The JavaScript wasn't working as written, but I noticed it had script which I thought was for inline JS and when I deleted that, it worked
-  const popOpen = document.querySelector(".video-pop-open");
-  const pop = document.querySelector(".video-pop");
+ // Video expand JS from Dr. G's example code
+// Only runs on pages that have the video popup
+const popOpen = document.querySelector(".video-pop-open");
+const pop = document.querySelector(".video-pop");
+
+if (popOpen && pop) {
   const popClip = pop.querySelector("video");
 
   popOpen.addEventListener("click", function () {
@@ -128,3 +149,4 @@ document.querySelectorAll('.stat-num[data-target]').forEach(function (el) { // F
   pop.addEventListener("close", function () {
     popClip.pause();
   });
+}
